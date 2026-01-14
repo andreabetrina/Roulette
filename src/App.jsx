@@ -1,0 +1,117 @@
+import { useState } from 'react';
+import Roulette from './components/Roulette';
+import Controls from './components/Controls';
+import './App.css';
+
+/**
+ * Main App Component
+ * Manages state for two parallel roulettes with editable slots
+ */
+function App() {
+  // State for first roulette slots
+  const [roulette1Slots, setRoulette1Slots] = useState([
+    'Option 1A',
+    'Option 1B',
+    'Option 1C',
+    'Option 1D'
+  ]);
+
+  // State for second roulette slots
+  const [roulette2Slots, setRoulette2Slots] = useState([
+    'Option 2A',
+    'Option 2B',
+    'Option 2C',
+    'Option 2D'
+  ]);
+
+  // Spinning state for both roulettes
+  const [isSpinning, setIsSpinning] = useState(false);
+
+  // Selected slot indices for both roulettes
+  const [selectedSlot1, setSelectedSlot1] = useState(null);
+  const [selectedSlot2, setSelectedSlot2] = useState(null);
+
+  /**
+   * Handle spin button click
+   * Spins both roulettes simultaneously
+   */
+  const handleSpin = () => {
+    if (isSpinning) return;
+
+    setIsSpinning(true);
+    setSelectedSlot1(null);
+    setSelectedSlot2(null);
+
+    // Random selection for both roulettes
+    const randomSlot1 = Math.floor(Math.random() * 4);
+    const randomSlot2 = Math.floor(Math.random() * 4);
+
+    // Stop spinning after animation duration (3 seconds)
+    setTimeout(() => {
+      setSelectedSlot1(randomSlot1);
+      setSelectedSlot2(randomSlot2);
+      setIsSpinning(false);
+    }, 3000);
+  };
+
+  /**
+   * Update slot text for roulette 1
+   */
+  const updateRoulette1Slot = (index, value) => {
+    const newSlots = [...roulette1Slots];
+    newSlots[index] = value;
+    setRoulette1Slots(newSlots);
+  };
+
+  /**
+   * Update slot text for roulette 2
+   */
+  const updateRoulette2Slot = (index, value) => {
+    const newSlots = [...roulette2Slots];
+    newSlots[index] = value;
+    setRoulette2Slots(newSlots);
+  };
+
+  return (
+    <div className="app">
+      <header className="app-header">
+        <h1>Double Roulette</h1>
+        <p>Edit slots and spin to see your results</p>
+      </header>
+
+      <main className="app-main">
+        {/* Two parallel roulettes */}
+        <div className="roulettes-container">
+          <Roulette
+            slots={roulette1Slots}
+            isSpinning={isSpinning}
+            selectedSlot={selectedSlot1}
+            rouletteId="roulette-1"
+          />
+          <Roulette
+            slots={roulette2Slots}
+            isSpinning={isSpinning}
+            selectedSlot={selectedSlot2}
+            rouletteId="roulette-2"
+          />
+        </div>
+
+        {/* Controls section with inputs and spin button */}
+        <Controls
+          roulette1Slots={roulette1Slots}
+          roulette2Slots={roulette2Slots}
+          onUpdateRoulette1={updateRoulette1Slot}
+          onUpdateRoulette2={updateRoulette2Slot}
+          onSpin={handleSpin}
+          isSpinning={isSpinning}
+        />
+      </main>
+
+      <footer className="app-footer">
+        <p>Built with React • Minimalistic Design</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

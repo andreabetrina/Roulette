@@ -1,0 +1,287 @@
+/* 
+  Roulette Component Styles - Wedge-Based Prize Wheel Design
+*/
+
+.roulette-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  position: relative;
+}
+
+/* Arrow pointer at the top */
+.arrow-pointer {
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-top: 30px solid var(--burnt-gold);
+  position: relative;
+  z-index: 20;
+  filter: drop-shadow(0 4px 8px rgba(193, 154, 63, 0.6));
+  animation: arrowPulse 2s ease-in-out infinite;
+}
+
+.arrow-pointer::after {
+  content: '';
+  position: absolute;
+  top: -35px;
+  left: -3px;
+  width: 6px;
+  height: 15px;
+  background-color: var(--burnt-gold);
+  border-radius: 3px;
+}
+
+@keyframes arrowPulse {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.roulette-container {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  background: linear-gradient(135deg, rgba(107, 62, 38, 0.2) 0%, rgba(28, 28, 28, 0.8) 100%);
+  border-radius: 50%;
+  padding: 1.5rem;
+  border: 3px solid var(--stone-gray);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Disc wrapper */
+.roulette-disc-wrapper {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* Roulette disc - rotates */
+.roulette-disc {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Spinning animation - rotate the disc */
+.roulette-disc.spinning {
+  animation: discSpin 3s cubic-bezier(0.17, 0.67, 0.35, 0.96);
+}
+
+@keyframes discSpin {
+  0% {
+    transform: rotate(45deg);
+  }
+  100% {
+    transform: rotate(1845deg); /* 5 full rotations + 45deg offset */
+  }
+}
+
+/* SVG wheel */
+.wheel-svg {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+/* Selected segment styling */
+.selected-segment {
+  filter: drop-shadow(0 0 15px rgba(193, 154, 63, 0.9));
+  animation: segmentGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes segmentGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 15px rgba(193, 154, 63, 0.9));
+  }
+  50% {
+    filter: drop-shadow(0 0 25px rgba(193, 154, 63, 1));
+  }
+}
+
+/* Segment text styling */
+.segment-text {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  user-select: none;
+  pointer-events: none;
+}
+
+.selected-text {
+  font-size: 18px !important;
+  fill: var(--ash-black) !important;
+  font-weight: 800 !important;
+  filter: drop-shadow(0 1px 2px rgba(234, 215, 183, 0.8));
+}
+
+.blur-text {
+  filter: blur(2px);
+  opacity: 0.7;
+}
+
+/* Center circle decoration */
+.center-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, var(--burnt-gold) 0%, var(--rust-brown) 100%);
+  border-radius: 50%;
+  border: 4px solid var(--parchment);
+  box-shadow: 
+    0 0 20px rgba(193, 154, 63, 0.5),
+    inset 0 2px 8px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+
+/* Center circle spinning indicator */
+.roulette-disc.spinning .center-circle {
+  animation: centerPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes centerPulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* Result Display */
+.result-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, var(--rust-brown) 0%, rgba(107, 62, 38, 0.8) 100%);
+  border-radius: 12px;
+  border: 2px solid var(--burnt-gold);
+  box-shadow: 0 4px 20px rgba(193, 154, 63, 0.3);
+  min-width: 250px;
+  animation: resultAppear 0.5s ease-out;
+}
+
+@keyframes resultAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-label {
+  font-size: 0.875rem;
+  color: var(--stone-gray);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.result-value {
+  font-size: 1.25rem;
+  color: var(--burnt-gold);
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(193, 154, 63, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .roulette-container {
+    width: 280px;
+    height: 280px;
+    padding: 1rem;
+  }
+
+  .roulette-disc-wrapper {
+    width: 240px;
+    height: 240px;
+  }
+
+  .arrow-pointer {
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 25px solid var(--burnt-gold);
+  }
+
+  .result-display {
+    min-width: 220px;
+  }
+}
+
+/* Result Display */
+.result-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, var(--rust-brown) 0%, rgba(107, 62, 38, 0.8) 100%);
+  border-radius: 12px;
+  border: 2px solid var(--burnt-gold);
+  box-shadow: 0 4px 20px rgba(193, 154, 63, 0.3);
+  min-width: 250px;
+  animation: resultAppear 0.5s ease-out;
+}
+
+@keyframes resultAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-label {
+  font-size: 0.875rem;
+  color: var(--stone-gray);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.result-value {
+  font-size: 1.25rem;
+  color: var(--burnt-gold);
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(193, 154, 63, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .roulette-container {
+    width: 250px;
+    padding: 1rem;
+  }
+
+  .roulette-viewport {
+    height: 100px;
+  }
+
+  .result-display {
+    min-width: 220px;
+  }
+}
