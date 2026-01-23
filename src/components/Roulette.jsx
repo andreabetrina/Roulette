@@ -10,8 +10,9 @@ import './Roulette.css';
  */
 function Roulette({ slots, isSpinning, selectedSlot, rouletteId }) {
   // Calculate rotation angle for final position
-  // Add 45° offset so arrow points to center of segment, not the dividing line
-  const finalRotation = selectedSlot !== null ? -(selectedSlot * 90) + 45 : 45;
+  // Rotate the wheel so the selected slot is at the top (under the arrow)
+  // Each slot is 90° apart, and we need a -45° offset to center the slot
+  const finalRotation = selectedSlot !== null ? -(selectedSlot * 90) - 45 : -45;
   
   // Colors for alternating segments
   const segmentColors = [
@@ -47,7 +48,8 @@ function Roulette({ slots, isSpinning, selectedSlot, rouletteId }) {
                 const startAngle = index * 90;
                 const endAngle = startAngle + 90;
                 // Highlight the segment facing up (under the arrow)
-                const isSelected = selectedSlot === index;
+                // After rotation, we need to check which segment is at the top (0°)
+                const isSelected = !isSpinning && selectedSlot !== null && selectedSlot === index;
                 
                 // Calculate wedge path
                 const startRad = (startAngle - 90) * Math.PI / 180;

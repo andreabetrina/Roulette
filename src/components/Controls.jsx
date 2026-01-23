@@ -15,7 +15,6 @@ function Controls({
   roulette2Slots,
   onUpdateRoulette1,
   onUpdateRoulette2,
-  onSpin,
   isSpinning
 }) {
   return (
@@ -63,17 +62,6 @@ function Controls({
             ))}
           </div>
         </div>
-      </div>
-
-      {/* Spin button */}
-      <div className="spin-button-container">
-        <button
-          className={`spin-button ${isSpinning ? 'spinning' : ''}`}
-          onClick={onSpin}
-          disabled={isSpinning}
-        >
-          {isSpinning ? 'Spinning...' : 'SPIN BOTH ROULETTES'}
-        </button>
       </div>
     </div>
   );

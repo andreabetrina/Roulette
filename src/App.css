@@ -81,10 +81,59 @@ body {
   display: flex;
   gap: 3rem;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
   flex-wrap: wrap;
   width: 100%;
   max-width: 1200px;
+}
+
+/* Spin Button Emoji */
+.spin-button-emoji {
+  font-size: 4rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 1rem;
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 4px 12px rgba(193, 154, 63, 0.5));
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.spin-button-emoji:hover:not(:disabled) {
+  transform: scale(1.2);
+  filter: drop-shadow(0 6px 16px rgba(193, 154, 63, 0.8));
+}
+
+.spin-button-emoji:active:not(:disabled) {
+  transform: scale(1.1);
+}
+
+.spin-button-emoji:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  animation: none;
+}
+
+.spin-button-emoji.spinning {
+  animation: spin-rotate 1s linear infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes spin-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Footer */

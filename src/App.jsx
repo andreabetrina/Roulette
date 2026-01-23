@@ -88,6 +88,17 @@ function App() {
             selectedSlot={selectedSlot1}
             rouletteId="roulette-1"
           />
+          
+          {/* Spin button as mountain emoji */}
+          <button
+            className={`spin-button-emoji ${isSpinning ? 'spinning' : ''}`}
+            onClick={handleSpin}
+            disabled={isSpinning}
+            title="Spin both roulettes"
+          >
+            🏔️
+          </button>
+          
           <Roulette
             slots={roulette2Slots}
             isSpinning={isSpinning}
@@ -96,13 +107,12 @@ function App() {
           />
         </div>
 
-        {/* Controls section with inputs and spin button */}
+        {/* Controls section with inputs */}
         <Controls
           roulette1Slots={roulette1Slots}
           roulette2Slots={roulette2Slots}
           onUpdateRoulette1={updateRoulette1Slot}
           onUpdateRoulette2={updateRoulette2Slot}
-          onSpin={handleSpin}
           isSpinning={isSpinning}
         />
       </main>
