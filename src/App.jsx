@@ -10,18 +10,18 @@ import './App.css';
 function App() {
   // State for first roulette slots
   const [roulette1Slots, setRoulette1Slots] = useState([
-    'Option 1A',
-    'Option 1B',
-    'Option 1C',
-    'Option 1D'
+    'Weather API',
+    'Dad Joke API',
+    'Colour API',
+    'Public Holiday API'
   ]);
 
   // State for second roulette slots
   const [roulette2Slots, setRoulette2Slots] = useState([
-    'Option 2A',
-    'Option 2B',
-    'Option 2C',
-    'Option 2D'
+    'Dating APP',
+    'College ERP',
+    'Food APP',
+    'Gym APP'
   ]);
 
   // Spinning state for both roulettes
